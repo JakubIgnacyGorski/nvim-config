@@ -9,5 +9,10 @@ return {
     --         -- Put your configuration here
     --     })
     -- end
+    config = function()
+      vim.keymap.set("x", "gS", "<Plug>(nvim-surround-visual)", {
+        desc = "Add a surrounding pair around a visual selection",
+      })
+    end,
   },
 }
