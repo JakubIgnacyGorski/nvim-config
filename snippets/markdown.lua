@@ -14,4 +14,8 @@ ls.add_snippets("markdown", {
       end, { 1 }),
     })
   ),
+  s({
+    trig = "nbsp",
+    wordTrig = false,
+  }, t(" ")),
 })
