@@ -1,6 +1,7 @@
+---@type LazySpec
 return {
   "mikavilpas/yazi.nvim",
-  version = "*",
+  version = "*", -- use the latest stable version
   event = "VeryLazy",
   dependencies = {
     { "nvim-lua/plenary.nvim", lazy = true },
@@ -8,30 +9,31 @@ return {
   keys = {
     {
       "<leader>-",
-      "", -- pusty string zamiast nil
-      desc = "Yazi", -- to będzie nazwa grupy w which-key
+      "",
+      desc = "Yazi", -- group name
     },
     {
       "<leader>-o",
       "<cmd>Yazi<cr>",
-      desc = "Open Yazi at current file",
+      desc = "Open yazi at the current file",
     },
     {
       "<leader>-w",
       "<cmd>Yazi cwd<cr>",
-      desc = "Open Yazi at working dir",
+      desc = "Open the file manager in nvim's working directory",
     },
     {
       "<leader>-r",
       "<cmd>Yazi toggle<cr>",
-      desc = "Resume last Yazi session",
+      desc = "Resume the last yazi session",
     },
   },
+  ---@type YaziConfig | {}
   opts = {
+    -- if you want to open yazi instead of netrw, see below for more info
     open_for_directories = false,
     keymaps = {
       show_help = "<f1>",
     },
   },
-  init = function() vim.g.loaded_netrwPlugin = 1 end,
 }
