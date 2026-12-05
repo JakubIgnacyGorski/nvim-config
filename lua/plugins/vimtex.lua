@@ -11,15 +11,8 @@ return {
     config = function()
       -- VimTeX configuration goes here, e.g.
       vim.g.vimtex_view_method = "zathura"
-      vim.g.vimtex_compiler_latexmk = {
-        options = {
-          "-verbose",
-          "-shell-escape",
-          "-file-line-error",
-          "-synctex=1",
-          "-interaction=nonstopmode",
-        },
-      }
+      -- If a package requires shell-escape, create a .latexmkrc file at the project root (next to main.tex) with:
+      -- set_tex_cmds( '--shell-escape %O %S' );
     end,
   },
 }
