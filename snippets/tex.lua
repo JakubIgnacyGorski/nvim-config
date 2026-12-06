@@ -140,3 +140,14 @@ luasnip.add_snippets("tex", {
     }),
   }),
 })
+
+luasnip.add_snippets("tex", {
+  s({ trig = "fl", name = "foreignlanguage", dscr = "babel: part in foreign language" }, {
+    t("\\foreignlanguage{"),
+    i(1, "english"),
+    t("}{"),
+    i(2),
+    t("}"),
+    i(0),
+  }),
+})
