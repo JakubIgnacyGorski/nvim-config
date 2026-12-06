@@ -15,4 +15,52 @@ return {
       -- set_tex_cmds( '--shell-escape %O %S' );
     end,
   },
+  {
+    "barreiroleo/ltex_extra.nvim",
+    ft = { "tex", "bib", "markdown", "plaintex" },
+    dependencies = { "neovim/nvim-lspconfig" },
+  },
+  {
+    "neovim/nvim-lspconfig",
+    opts = {
+      servers = {
+        ltex_plus = {
+          filetypes = { "tex", "bib", "markdown", "plaintex" },
+          on_attach = function(client, bufnr)
+            require("ltex_extra").setup({
+              load_langs = { "pl-PL", "en-US" },
+              init_check = true,
+              path = vim.fn.stdpath("config") .. "/spell", -- gdzie trzymać słowniki
+              log_level = "none",
+            })
+          end,
+          settings = {
+            ltex = {
+              language = "pl-PL",
+              additionalRules = {
+                enablePickyRules = true,
+                motherTongue = "pl-PL",
+              },
+              checkFrequency = "save",
+              dictionary = {
+                ["pl-PL"] = { "vimtex", "LaTeX", "Neovim" },
+                ["en-US"] = { "vimtex", "LaTeX", "Neovim" },
+              },
+              latex = {
+                commands = {
+                  ["\\qty[]{}{}"] = "dummy",
+                  ["\\qty{}{}"] = "dummy",
+                  ["\\unit[]{}"] = "dummy",
+                  ["\\unit{}"] = "dummy",
+                },
+                environments = {
+                  ["lstlisting"] = "ignore",
+                },
+              },
+            },
+          },
+        },
+      },
+    },
+  },
 }
