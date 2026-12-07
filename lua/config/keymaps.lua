@@ -10,10 +10,8 @@ Snacks.toggle({
     return vim.b.wrap80_enabled or false
   end,
   set = function(state)
-    local buf = vim.api.nvim_get_current_buf()
-
-    vim.b[buf].wrap80_enabled = state
-    vim.bo[buf].textwidth = state and 80 or 0
+    vim.b.wrap80_enabled = state
+    vim.bo.textwidth = 0
     vim.wo.wrap = true
   end,
 }):map("<leader>uW")
