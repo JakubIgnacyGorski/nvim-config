@@ -1,3 +1,20 @@
+-- Switch the LTeX+ checking language at runtime
+local function set_ltex_lang(lang)
+  local clients = vim.lsp.get_clients({ name = "ltex_plus" })
+  if #clients == 0 then
+    vim.notify("LTeX+ is not running", vim.log.levels.WARN)
+    return
+  end
+
+  for _, client in ipairs(clients) do
+    client.settings.ltex.language = lang
+    -- Tell the server that the settings have changed
+    client:notify("workspace/didChangeConfiguration", { settings = client.settings })
+  end
+
+  vim.notify("LTeX: " .. lang)
+end
+
 return {
   {
     "lervag/vimtex",
@@ -30,13 +47,21 @@ return {
             require("ltex_extra").setup({
               load_langs = { "pl-PL", "en-US" },
               init_check = true,
-              path = vim.fn.stdpath("config") .. "/spell", -- gdzie trzymać słowniki
+              path = vim.fn.stdpath("config") .. "/spell", -- where to store dictionaries
               log_level = "none",
             })
+            -- Language switching keymaps (buffer-local)
+            vim.keymap.set("n", "<localleader>cp", function()
+              set_ltex_lang("pl-PL")
+            end, { buffer = bufnr, desc = "LTeX: Polish" })
+
+            vim.keymap.set("n", "<localleader>ce", function()
+              set_ltex_lang("en-US")
+            end, { buffer = bufnr, desc = "LTeX: English" })
           end,
           settings = {
             ltex = {
-              language = "pl-PL",
+              language = "pl-PL", -- default language
               additionalRules = {
                 enablePickyRules = true,
                 motherTongue = "pl-PL",
