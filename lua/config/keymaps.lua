@@ -42,3 +42,9 @@ Snacks.toggle({
     vim.b.csvview_enabled = state
   end,
 }):map("<leader>uH")
+
+-- Show how many words you have selected
+-- TODO: Set custom icon
+vim.keymap.set("v", "<leader>cw", function()
+  vim.notify("Selected words: " .. vim.fn.wordcount().visual_words)
+end, { desc = "Count selected words" })
