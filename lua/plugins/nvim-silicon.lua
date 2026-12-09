@@ -1,7 +1,10 @@
+local has_silicon = vim.fn.executable("silicon") == 1
+
 return {
   {
     -- Silicon need to be installed on the system: https://github.com/Aloxaf/silicon
     "michaelrommel/nvim-silicon",
+    enabled = has_silicon,
     cmd = "Silicon",
     main = "nvim-silicon",
     keys = {
@@ -34,6 +37,15 @@ return {
       output = function()
         return "./code-" .. os.date("%Y%m%d-%H%M%S") .. ".png"
       end,
+    },
+  },
+  {
+    -- Fallback: only used when silicon is not installed
+    "kristijanhusak/vim-carbon-now-sh",
+    enabled = not has_silicon,
+    keys = {
+      { "<leader>cv", "<cmd>CarbonNowSh<CR>", mode = "n", desc = "CarbonNowSh" },
+      { "<leader>cv", ":CarbonNowSh<CR>", mode = "v", desc = "CarbonNowSh selected code" },
     },
   },
 }
