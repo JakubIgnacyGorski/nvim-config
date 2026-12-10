@@ -91,6 +91,7 @@ luasnip.add_snippets("tex", {
   s("bibsetup", {
     t({
       "% ------------------------- BibLaTeX setup --------------------------",
+      "\\usepackage{xurl}",
       "\\usepackage[utf8]{inputenc}",
       "\\usepackage[",
       "            backend=biber,",
@@ -111,7 +112,6 @@ luasnip.add_snippets("tex", {
       "% Break URL to not go outside paper",
       "% \\def\\UrlBreaks{\\do\\/\\do-}",
       "% \\def\\UrlBreaks{\\do\\/\\do-\\do\\_\\do\\.\\do\\=\\do\\&\\do\\?}",
-      "\\usepackage{xurl}",
       "% -------------------------------------------------------------------",
     }),
   }),
