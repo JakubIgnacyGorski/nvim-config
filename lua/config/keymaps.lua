@@ -48,5 +48,3 @@ Snacks.toggle({
 vim.keymap.set("v", "<leader>cw", function()
   vim.notify("Selected words: " .. vim.fn.wordcount().visual_words)
 end, { desc = "Count selected words" })
-
--- There is <localleader>lp shortcut in after/ftplugin/tex.lua
