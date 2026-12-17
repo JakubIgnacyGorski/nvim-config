@@ -1,5 +1,25 @@
 local has_silicon = vim.fn.executable("silicon") == 1
 
+if not has_silicon then
+  local cargo_silicon = vim.env.HOME .. "/.cargo/bin/silicon"
+
+  if vim.fn.executable(cargo_silicon) == 1 then
+    -- Dedicated directory that exposes only the silicon binary
+    local shim_dir = vim.fn.stdpath("data") .. "/shims"
+    local shim = shim_dir .. "/silicon"
+    vim.fn.mkdir(shim_dir, "p")
+
+    -- Create the symlink only if it does not exist yet
+    if not (vim.uv or vim.loop).fs_lstat(shim) then
+      (vim.uv or vim.loop).fs_symlink(cargo_silicon, shim)
+    end
+
+    -- Affects only this Neovim instance and its child processes
+    vim.env.PATH = shim_dir .. ":" .. vim.env.PATH
+    has_silicon = vim.fn.executable("silicon") == 1
+  end
+end
+
 return {
   {
     -- Silicon need to be installed on the system: https://github.com/Aloxaf/silicon
