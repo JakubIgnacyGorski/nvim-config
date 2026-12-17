@@ -35,7 +35,21 @@ return {
       shadow = nil,
 
       output = function()
-        return "./code-" .. os.date("%Y%m%d-%H%M%S") .. ".png"
+        -- Default: Neovim's current working directory
+        local dir = "."
+
+        if vim.fn.executable("xdg-user-dir") == 1 then
+          local pictures = vim.trim(vim.fn.system({ "xdg-user-dir", "PICTURES" }))
+
+          -- xdg-user-dir returns $HOME when the directory is not configured
+          if pictures ~= "" and pictures ~= vim.env.HOME and vim.fn.isdirectory(pictures) == 1 then
+            dir = pictures .. "/code-screenshots"
+            -- Create the subdirectory if it does not exist
+            vim.fn.mkdir(dir, "p")
+          end
+        end
+
+        return dir .. "/code-" .. os.date("%Y%m%d-%H%M%S") .. ".png"
       end,
     },
   },
